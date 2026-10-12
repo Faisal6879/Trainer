@@ -106,24 +106,17 @@ export default function App() {
   // Avoid circular saving loops with a ref
   const isSyncingFromCloud = useRef(false);
 
-  // Subscribe to Firebase Auth state with session 2FA verification requirement
+  // Subscribe to Firebase Auth state
   useEffect(() => {
     const unsubscribe = subscribeToAuth((user) => {
       if (user) {
-        const isVerified = sessionStorage.getItem("trainer_2fa_verified") === "true";
-        if (isVerified) {
-          setCurrentUser(user);
-          setUid(user.uid);
-          setIsGuest(false);
-          localStorage.removeItem("trainer_is_guest");
-          setShowAuthModal(false);
-        } else {
-          // Keep currentUser null until 2FA code is entered
-          setCurrentUser(null);
-        }
+        setCurrentUser(user);
+        setUid(user.uid);
+        setIsGuest(false);
+        localStorage.removeItem("trainer_is_guest");
+        setShowAuthModal(false);
       } else {
         setCurrentUser(null);
-        sessionStorage.removeItem("trainer_2fa_verified");
       }
       setAuthChecking(false);
     });
@@ -135,7 +128,6 @@ export default function App() {
 
   const handleLogout = async () => {
     try {
-      sessionStorage.removeItem("trainer_2fa_verified");
       await logoutUser();
       setCurrentUser(null);
       setIsGuest(false);
@@ -559,7 +551,6 @@ export default function App() {
     return (
       <AuthView
         onAuthSuccess={(user) => {
-          sessionStorage.setItem("trainer_2fa_verified", "true");
           setCurrentUser(user);
           setUid(user.uid);
           setIsGuest(false);
@@ -834,7 +825,6 @@ export default function App() {
             </div>
             <AuthView
               onAuthSuccess={(user) => {
-                sessionStorage.setItem("trainer_2fa_verified", "true");
                 setCurrentUser(user);
                 setUid(user.uid);
                 setIsGuest(false);

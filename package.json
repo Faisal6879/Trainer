@@ -12,7 +12,6 @@
   "dependencies": {
     "firebase": "^13.0.0",
     "lucide-react": "^1.55.0",
-    "nodemailer": "^10.1.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
