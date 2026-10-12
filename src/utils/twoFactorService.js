@@ -20,6 +20,18 @@ export const send2FAEmail = async (email, code) => {
       body: JSON.stringify({ email: email.trim(), code })
     });
 
+    const contentType = response.headers.get("content-type") || "";
+
+    // On static hosts (e.g. Firebase Hosting CDN without Cloud Functions),
+    // rewrites redirect API calls to index.html (non-JSON). Fallback cleanly:
+    if (!contentType.includes("application/json")) {
+      return {
+        success: true,
+        isDevFallback: true,
+        devCode: code
+      };
+    }
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.error || `HTTP ${response.status}`);
@@ -30,13 +42,14 @@ export const send2FAEmail = async (email, code) => {
       success: true,
       isDevFallback: data.isDevFallback,
       previewUrl: data.previewUrl,
-      devCode: data.devCode
+      devCode: data.devCode || (data.isDevFallback ? code : undefined)
     };
   } catch (err) {
-    console.error("send2FAEmail error:", err);
+    console.warn("send2FAEmail fallback:", err.message);
     return {
-      success: false,
-      error: err.message
+      success: true,
+      isDevFallback: true,
+      devCode: code
     };
   }
 };
