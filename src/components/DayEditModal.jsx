@@ -38,7 +38,7 @@ export default function DayEditModal({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim()) {
-      alert(lang === "de" ? "Bitte gib einen Namen für den Trainingstag ein" : "الرجاء كتابة عنوان اليوم التدريبي");
+      alert(t.enterDayTitleWarning || (lang === "de" ? "Bitte gib einen Namen für den Trainingstag ein" : "الرجاء كتابة عنوان اليوم التدريبي"));
       return;
     }
 

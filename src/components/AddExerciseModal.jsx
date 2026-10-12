@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { DEFAULT_LIBRARY } from "../data/defaultPlan";
+import { SUGGESTED_EXERCISES } from "../data/translations";
 
 export default function AddExerciseModal({
   isOpen,
@@ -18,6 +18,8 @@ export default function AddExerciseModal({
   const [tip, setTip] = useState("");
   const [initialWeight, setInitialWeight] = useState("");
 
+  const suggestions = SUGGESTED_EXERCISES[lang] || SUGGESTED_EXERCISES.ar;
+
   useEffect(() => {
     if (editData) {
       setName(editData.name || editData.id || "");
@@ -31,12 +33,12 @@ export default function AddExerciseModal({
       setName("");
       setMuscle("");
       setSets(3);
-      setReps("8–12");
+      setReps(lang === "de" ? "8–12 Wdh." : "8–12 تكرار");
       setRest(60);
       setTip("");
       setInitialWeight("");
     }
-  }, [editData, isOpen]);
+  }, [editData, isOpen, lang]);
 
   if (!isOpen) return null;
 
@@ -49,7 +51,7 @@ export default function AddExerciseModal({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!name.trim()) {
-      alert(lang === "de" ? "Bitte gib einen Übungsnamen ein" : "الرجاء كتابة اسم التمرين");
+      alert(t.enterExerciseNameWarning || (lang === "de" ? "Bitte gib einen Übungsnamen ein" : "الرجاء كتابة اسم التمرين"));
       return;
     }
 
@@ -85,7 +87,7 @@ export default function AddExerciseModal({
               {t.suggestedExercises}
             </span>
             <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-              {DEFAULT_LIBRARY.map((item) => (
+              {suggestions.map((item) => (
                 <button
                   key={item.id}
                   type="button"

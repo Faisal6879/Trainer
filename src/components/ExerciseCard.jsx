@@ -1,7 +1,6 @@
 import React from "react";
 import { IMAGES } from "../data/images";
-import { DEFAULT_NAMES } from "../data/defaultPlan";
-import { GERMAN_EXERCISE_DATA } from "../data/translations";
+import { getLocalizedExercise } from "../data/translations";
 
 export default function ExerciseCard({
   exercise,
@@ -25,18 +24,12 @@ export default function ExerciseCard({
 }) {
   const imageInfo = IMAGES[exercise.id] || {};
 
-  // German or Arabic content localization
-  let displayName = exercise.name || DEFAULT_NAMES[exercise.id] || exercise.id;
-  let muscleName = exercise.muscle;
-  let tipText = exercise.tip;
-
-  if (lang === "de") {
-    if (GERMAN_EXERCISE_DATA[exercise.id]) {
-      displayName = GERMAN_EXERCISE_DATA[exercise.id].name;
-      muscleName = GERMAN_EXERCISE_DATA[exercise.id].muscle;
-      tipText = GERMAN_EXERCISE_DATA[exercise.id].tip;
-    }
-  }
+  // Fully localized exercise content (name, muscles, tips, reps)
+  const locExercise = getLocalizedExercise(exercise, lang);
+  const displayName = locExercise.name || exercise.name || exercise.id;
+  const muscleName = locExercise.muscle || exercise.muscle;
+  const tipText = locExercise.tip || exercise.tip;
+  const repsText = locExercise.reps || exercise.reps || "8–12";
 
   const currentWeight = weightData?.weight !== undefined ? weightData.weight : "";
   const currentNote = weightData?.note || "";
@@ -114,7 +107,7 @@ export default function ExerciseCard({
             <b>{exercise.sets}</b> {t.setsLabel}
           </span>
           <span className="stat-pill">
-            <b>{exercise.reps}</b> {t.repsLabel}
+            <b>{repsText}</b>
           </span>
           <span className="stat-pill">
             <b>{exercise.rest || 60}s</b> {t.restLabel}
@@ -258,7 +251,11 @@ export default function ExerciseCard({
           <button
             className="menu-link-btn"
             style={{ color: "var(--danger)" }}
-            onClick={() => onDeleteExercise(exercise.id)}
+            onClick={() => {
+              if (confirm(t.deleteExerciseConfirm || "Delete exercise?")) {
+                onDeleteExercise(exercise.id);
+              }
+            }}
             title={t.deleteBtn}
           >
             {t.deleteBtn}

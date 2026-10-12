@@ -1,14 +1,36 @@
 import React, { useState } from "react";
 import { IMAGES } from "../data/images";
-import { DEFAULT_NAMES, DEFAULT_PLAN } from "../data/defaultPlan";
-import { GERMAN_EXERCISE_DATA, GERMAN_PLAN_DATA } from "../data/translations";
+import { DEFAULT_PLAN } from "../data/defaultPlan";
+import { getLocalizedExercise, getLocalizedDay } from "../data/translations";
+
+const CATEGORY_MAP = {
+  chest: ["barbell-bench-press", "dumbbell-incline-bench-press", "push-up"],
+  back: ["dumbbell-row-unilateral", "dumbbell-rear-delt-fly", "dumbbell-shrug"],
+  legs: [
+    "adductor-dynamic",
+    "dumbbell-glute-bridge",
+    "dumbbell-calf-raise",
+    "dumbbell-seated-calf-raise",
+    "adductor-static"
+  ],
+  arms: [
+    "dumbbell-seated-overhead-press",
+    "dumbbell-lateral-raise",
+    "dumbbell-hammer-curl",
+    "ez-bar-curl",
+    "dumbbell-skullcrusher",
+    "dumbbell-wrist-extension",
+    "hand-gripper"
+  ],
+  core: ["crunches", "dumbbell-russian-twist", "long-lever-plank"]
+};
 
 export default function LibraryView({ plan, order, onAddExerciseToDay, lang = "ar", t }) {
   const [filterGroup, setFilterGroup] = useState("all");
   const [selectedEx, setSelectedEx] = useState(null);
   const [targetDayId, setTargetDayId] = useState(order[0] || "");
 
-  // Build a comprehensive list of all known exercises
+  // Build list of all exercises with localization
   const allExercises = [];
   const addedIds = new Set();
 
@@ -16,25 +38,15 @@ export default function LibraryView({ plan, order, onAddExerciseToDay, lang = "a
     day.exercises.forEach((ex) => {
       if (!addedIds.has(ex.id)) {
         addedIds.add(ex.id);
-
-        let name = DEFAULT_NAMES[ex.id] || ex.id;
-        let muscle = ex.muscle;
-        let tip = ex.tip;
-
-        if (lang === "de" && GERMAN_EXERCISE_DATA[ex.id]) {
-          name = GERMAN_EXERCISE_DATA[ex.id].name;
-          muscle = GERMAN_EXERCISE_DATA[ex.id].muscle;
-          tip = GERMAN_EXERCISE_DATA[ex.id].tip;
-        }
+        const loc = getLocalizedExercise(ex, lang);
 
         allExercises.push({
           id: ex.id,
-          name,
-          rawMuscle: ex.muscle,
-          muscle,
-          tip,
+          name: loc.name,
+          muscle: loc.muscle,
+          tip: loc.tip,
           sets: ex.sets || 3,
-          reps: ex.reps || "8–12",
+          reps: loc.reps || ex.reps || "8–12",
           rest: ex.rest || 60,
           image: IMAGES[ex.id]?.demo,
           muscleImg: IMAGES[ex.id]?.muscle
@@ -45,13 +57,8 @@ export default function LibraryView({ plan, order, onAddExerciseToDay, lang = "a
 
   const filtered = allExercises.filter((item) => {
     if (filterGroup === "all") return true;
-    const m = item.rawMuscle;
-    if (filterGroup === "legs") return m.includes("المقربات") || m.includes("Glutes") || m.includes("السمانة");
-    if (filterGroup === "back") return m.includes("Lats") || m.includes("Back") || m.includes("Traps");
-    if (filterGroup === "chest") return m.includes("Chest") || m.includes("صدر");
-    if (filterGroup === "arms") return m.includes("Biceps") || m.includes("Triceps") || m.includes("Shoulders") || m.includes("Forearms");
-    if (filterGroup === "core") return m.includes("Core") || m.includes("Abs") || m.includes("بطن");
-    return true;
+    const allowedIds = CATEGORY_MAP[filterGroup] || [];
+    return allowedIds.includes(item.id);
   });
 
   const handleOpenAddModal = (ex) => {
@@ -61,7 +68,7 @@ export default function LibraryView({ plan, order, onAddExerciseToDay, lang = "a
 
   const handleConfirmAdd = () => {
     if (!targetDayId) {
-      alert(lang === "de" ? "Bitte wähle einen Trainingstag aus" : "الرجاء اختيار اليوم التدريبي");
+      alert(t.selectDayWarning || (lang === "de" ? "Bitte wähle einen Trainingstag aus" : "الرجاء اختيار اليوم التدريبي"));
       return;
     }
     onAddExerciseToDay(targetDayId, {
@@ -73,8 +80,13 @@ export default function LibraryView({ plan, order, onAddExerciseToDay, lang = "a
       reps: selectedEx.reps,
       rest: selectedEx.rest
     });
-    const targetTitle = lang === "de" && GERMAN_PLAN_DATA[targetDayId] ? GERMAN_PLAN_DATA[targetDayId].title : plan[targetDayId]?.title;
-    alert(lang === "de" ? `Übung ${selectedEx.name} wurde zu ${targetTitle} hinzugefügt` : `تمت إضافة تمرين ${selectedEx.name} إلى ${targetTitle}`);
+    const targetDay = getLocalizedDay({ ...plan[targetDayId], id: targetDayId }, lang);
+    const targetTitle = targetDay.title || plan[targetDayId]?.title;
+    alert(
+      lang === "de"
+        ? `Übung "${selectedEx.name}" wurde zu "${targetTitle}" hinzugefügt!`
+        : `تمت إضافة تمرين "${selectedEx.name}" إلى "${targetTitle}" بنجاح!`
+    );
     setSelectedEx(null);
   };
 
@@ -177,10 +189,11 @@ export default function LibraryView({ plan, order, onAddExerciseToDay, lang = "a
                 onChange={(e) => setTargetDayId(e.target.value)}
               >
                 {order.map((dayId) => {
-                  const dayTitle = lang === "de" && GERMAN_PLAN_DATA[dayId] ? GERMAN_PLAN_DATA[dayId].title : plan[dayId]?.title;
+                  const d = plan[dayId];
+                  const dayObj = getLocalizedDay({ ...d, id: dayId }, lang);
                   return (
                     <option key={dayId} value={dayId}>
-                      {plan[dayId]?.emoji} {dayTitle}
+                      {d?.emoji} {dayObj.title}
                     </option>
                   );
                 })}

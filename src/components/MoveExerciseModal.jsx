@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { DEFAULT_NAMES } from "../data/defaultPlan";
-import { GERMAN_EXERCISE_DATA, GERMAN_PLAN_DATA } from "../data/translations";
+import { getLocalizedExercise, getLocalizedDay } from "../data/translations";
 
 export default function MoveExerciseModal({
   isOpen,
@@ -16,16 +15,14 @@ export default function MoveExerciseModal({
 
   if (!isOpen || !exercise) return null;
 
-  let exerciseName = exercise.name || DEFAULT_NAMES[exercise.id] || exercise.id;
-  if (lang === "de" && GERMAN_EXERCISE_DATA[exercise.id]) {
-    exerciseName = GERMAN_EXERCISE_DATA[exercise.id].name;
-  }
+  const locEx = getLocalizedExercise(exercise, lang);
+  const exerciseName = locEx.name || exercise.name || exercise.id;
 
   const otherDays = days.filter((d) => d.id !== currentDayId);
 
   const handleMove = () => {
     if (!selectedDayId) {
-      alert(lang === "de" ? "Bitte wähle einen Zieltag aus" : "الرجاء اختيار اليوم المراد النقل إليه");
+      alert(t.selectDayWarning || (lang === "de" ? "Bitte wähle einen Zieltag aus" : "الرجاء اختيار اليوم المراد النقل إليه"));
       return;
     }
     onConfirmMove(exercise, currentDayId, selectedDayId);
@@ -49,7 +46,8 @@ export default function MoveExerciseModal({
           <label className="form-label">{t.chooseTargetDayLabel}</label>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {otherDays.map((d) => {
-              const dayTitle = lang === "de" && GERMAN_PLAN_DATA[d.id] ? GERMAN_PLAN_DATA[d.id].title : d.title;
+              const locDay = getLocalizedDay(d, lang);
+              const dayTitle = locDay.title || d.title;
               return (
                 <label
                   key={d.id}

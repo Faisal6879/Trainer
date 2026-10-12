@@ -1,6 +1,6 @@
 import React from "react";
 import ExerciseCard from "../components/ExerciseCard";
-import { GERMAN_PLAN_DATA } from "../data/translations";
+import { getLocalizedDay } from "../data/translations";
 
 export default function WorkoutView({
   plan,
@@ -22,9 +22,10 @@ export default function WorkoutView({
   lang = "ar",
   t
 }) {
-  const currentDay = plan[currentWorkoutId] || (order.length > 0 ? plan[order[0]] : null);
+  const currentDayRaw = plan[currentWorkoutId] || (order.length > 0 ? plan[order[0]] : null);
+  const activeDayId = currentWorkoutId || order[0];
 
-  if (!currentDay) {
+  if (!currentDayRaw) {
     return (
       <div style={{ padding: "40px 14px", textAlign: "center" }} dir={lang === "ar" ? "rtl" : "ltr"}>
         <h3>{lang === "de" ? "Noch keine Trainingstage vorhanden" : "لا توجد أيام تدريبية بعد"}</h3>
@@ -33,34 +34,12 @@ export default function WorkoutView({
     );
   }
 
-  const getDayTitle = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].title;
-    }
-    return original;
-  };
+  const currentDay = getLocalizedDay({ ...currentDayRaw, id: activeDayId }, lang);
 
-  const getDayShort = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].short;
-    }
-    return original;
-  };
-
-  const getDayDesc = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].desc;
-    }
-    return original;
-  };
-
-  const exercises = currentDay.exercises || [];
+  const exercises = currentDayRaw.exercises || [];
   const completedCount = exercises.filter((e) => sessionProgress?.[e.id]?.isDone).length;
   const totalCount = exercises.length;
   const progressPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
-
-  const currentTitle = getDayTitle(currentWorkoutId, currentDay.title);
-  const currentDesc = getDayDesc(currentWorkoutId, currentDay.desc);
 
   return (
     <div className="workout-view" dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -75,9 +54,10 @@ export default function WorkoutView({
         }}
       >
         {order.map((dayId) => {
-          const d = plan[dayId];
-          if (!d) return null;
-          const isSelected = dayId === currentWorkoutId;
+          const rawD = plan[dayId];
+          if (!rawD) return null;
+          const d = getLocalizedDay({ ...rawD, id: dayId }, lang);
+          const isSelected = dayId === activeDayId;
           return (
             <button
               key={dayId}
@@ -87,7 +67,7 @@ export default function WorkoutView({
               onClick={() => onSelectWorkout(dayId)}
             >
               <span>{d.emoji}</span>
-              <span>{getDayShort(dayId, d.short || d.title)}</span>
+              <span>{d.short || d.title}</span>
             </button>
           );
         })}
@@ -100,12 +80,12 @@ export default function WorkoutView({
             <div className="eyebrow" style={{ color: currentDay.accent || "var(--blue)" }}>
               {currentDay.emoji} {t.workoutSessionBadge}
             </div>
-            <h2>{currentTitle}</h2>
-            <p>{currentDesc || (lang === "de" ? "Übungen für diese Einheit" : "تمارين مخصصة لهذا اليوم")}</p>
+            <h2>{currentDay.title}</h2>
+            <p>{currentDay.desc || (lang === "de" ? "Übungen für diese Einheit" : "تمارين مخصصة لهذا اليوم")}</p>
           </div>
           <button
             className="btn btn-primary btn-sm"
-            onClick={() => onOpenAddExercise(currentDay.id)}
+            onClick={() => onOpenAddExercise(activeDayId)}
           >
             {t.addExerciseBtn}
           </button>
@@ -146,7 +126,7 @@ export default function WorkoutView({
             </p>
             <button
               className="btn btn-primary"
-              onClick={() => onOpenAddExercise(currentDay.id)}
+              onClick={() => onOpenAddExercise(activeDayId)}
             >
               {t.addFirstExerciseBtn}
             </button>
@@ -189,9 +169,9 @@ export default function WorkoutView({
           <button
             className="btn btn-ghost"
             style={{ width: "100%", padding: "12px" }}
-            onClick={() => onOpenAddExercise(currentDay.id)}
+            onClick={() => onOpenAddExercise(activeDayId)}
           >
-            {t.addAnotherExerciseBtn} {currentTitle}
+            {t.addAnotherExerciseBtn} {currentDay.title}
           </button>
         </div>
       )}

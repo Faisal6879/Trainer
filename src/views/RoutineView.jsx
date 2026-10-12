@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { DEFAULT_NAMES } from "../data/defaultPlan";
-import { GERMAN_PLAN_DATA, GERMAN_EXERCISE_DATA } from "../data/translations";
+import { getLocalizedDay, getLocalizedExercise } from "../data/translations";
 
 export default function RoutineView({
   plan,
@@ -25,34 +24,6 @@ export default function RoutineView({
     setExpandedDayId((prev) => (prev === dayId ? null : dayId));
   };
 
-  const getDayTitle = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].title;
-    }
-    return original;
-  };
-
-  const getDayDesc = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].desc;
-    }
-    return original;
-  };
-
-  const getExerciseName = (ex) => {
-    if (lang === "de" && GERMAN_EXERCISE_DATA[ex.id]) {
-      return GERMAN_EXERCISE_DATA[ex.id].name;
-    }
-    return ex.name || DEFAULT_NAMES[ex.id] || ex.id;
-  };
-
-  const getExerciseMuscle = (ex) => {
-    if (lang === "de" && GERMAN_EXERCISE_DATA[ex.id]) {
-      return GERMAN_EXERCISE_DATA[ex.id].muscle;
-    }
-    return ex.muscle;
-  };
-
   return (
     <div className="routine-view" dir={lang === "ar" ? "rtl" : "ltr"}>
       <div className="section-head">
@@ -67,14 +38,12 @@ export default function RoutineView({
 
       <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "12px" }}>
         {order.map((dayId, index) => {
-          const d = plan[dayId];
-          if (!d) return null;
+          const rawDay = plan[dayId];
+          if (!rawDay) return null;
+          const d = getLocalizedDay({ ...rawDay, id: dayId }, lang);
           const isToday = dayId === activeTodayId;
           const isExpanded = expandedDayId === dayId;
-          const exercises = d.exercises || [];
-
-          const title = getDayTitle(dayId, d.title);
-          const desc = getDayDesc(dayId, d.desc);
+          const exercises = rawDay.exercises || [];
 
           return (
             <div
@@ -103,7 +72,7 @@ export default function RoutineView({
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                       <h4 style={{ margin: 0, fontSize: "16px", fontWeight: 900 }}>
-                        {title}
+                        {d.title}
                       </h4>
                       {isToday && (
                         <span
@@ -121,7 +90,7 @@ export default function RoutineView({
                       )}
                     </div>
                     <span style={{ fontSize: "12px", color: "var(--muted)" }}>
-                      {exercises.length} {t.exercisesCount} • {desc || (lang === "de" ? "Ohne Beschreibung" : "بدون وصف")}
+                      {exercises.length} {t.exercisesCount} • {d.desc || (lang === "de" ? "Ohne Beschreibung" : "بدون وصف")}
                     </span>
                   </div>
                 </div>
@@ -174,7 +143,7 @@ export default function RoutineView({
                 <button
                   className="btn btn-ghost btn-sm"
                   style={{ fontSize: "11px" }}
-                  onClick={() => onOpenEditDay(d)}
+                  onClick={() => onOpenEditDay(rawDay)}
                 >
                   {t.editDayBtn}
                 </button>
@@ -227,8 +196,7 @@ export default function RoutineView({
                   ) : (
                     <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                       {exercises.map((ex, exIdx) => {
-                        const exName = getExerciseName(ex);
-                        const exMuscle = getExerciseMuscle(ex);
+                        const locEx = getLocalizedExercise(ex, lang);
                         return (
                           <div
                             key={ex.id}
@@ -244,10 +212,10 @@ export default function RoutineView({
                           >
                             <div>
                               <div style={{ fontSize: "13px", fontWeight: 800 }}>
-                                {exIdx + 1}. {exName}
+                                {exIdx + 1}. {locEx.name}
                               </div>
                               <small style={{ color: "var(--muted)", fontSize: "11px" }}>
-                                {exMuscle} • {ex.sets} {t.setsLabel} × {ex.reps} • {ex.rest || 60}s {t.restLabel}
+                                {locEx.muscle} • {ex.sets} {t.setsLabel} × {locEx.reps || ex.reps} • {ex.rest || 60}s {t.restLabel}
                               </small>
                             </div>
 
@@ -262,7 +230,11 @@ export default function RoutineView({
                               <button
                                 className="menu-link-btn"
                                 style={{ color: "var(--danger)" }}
-                                onClick={() => onDeleteExercise(dayId, ex.id)}
+                                onClick={() => {
+                                  if (confirm(t.deleteExerciseConfirm || "Delete exercise?")) {
+                                    onDeleteExercise(dayId, ex.id);
+                                  }
+                                }}
                                 title={t.deleteBtn}
                               >
                                 ✕

@@ -1,5 +1,5 @@
 import React from "react";
-import { GERMAN_PLAN_DATA } from "../data/translations";
+import { getLocalizedDay } from "../data/translations";
 
 export default function HomeView({
   plan,
@@ -14,34 +14,16 @@ export default function HomeView({
   lang = "ar",
   t
 }) {
-  const activeDay = plan[activeTodayId] || (order.length > 0 ? plan[order[0]] : null);
+  const activeDayRaw = plan[activeTodayId] || (order.length > 0 ? plan[order[0]] : null);
+  const activeDayId = activeDayRaw ? (plan[activeTodayId] ? activeTodayId : order[0]) : null;
+  const activeDay = activeDayRaw ? getLocalizedDay({ ...activeDayRaw, id: activeDayId }, lang) : null;
+
   const activeExercises = activeDay?.exercises || [];
   const completedCount = activeExercises.filter(
     (e) => sessionProgress?.[e.id]?.isDone
   ).length;
   const totalCount = activeExercises.length;
   const progressPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
-
-  const getDayTitle = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].title;
-    }
-    return original;
-  };
-
-  const getDayShort = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].short;
-    }
-    return original;
-  };
-
-  const getDayDesc = (dayId, original) => {
-    if (lang === "de" && GERMAN_PLAN_DATA[dayId]) {
-      return GERMAN_PLAN_DATA[dayId].desc;
-    }
-    return original;
-  };
 
   return (
     <div className="home-view" dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -57,9 +39,9 @@ export default function HomeView({
           {activeDay && (
             <button
               className="btn btn-primary"
-              onClick={() => onOpenWorkout(activeDay.id)}
+              onClick={() => onOpenWorkout(activeDay.id || activeDayId)}
             >
-              {t.heroStartBtn} ({getDayShort(activeDay.id, activeDay.short || activeDay.title)})
+              {t.heroStartBtn} ({activeDay.short || activeDay.title})
             </button>
           )}
           <button
@@ -98,7 +80,7 @@ export default function HomeView({
         <button
           className="btn btn-ghost"
           style={{ width: "100%", borderColor: "var(--line-active)", color: "#fff", marginTop: "4px" }}
-          onClick={() => onStartRest(defaultRestTime, lang === "de" ? "Kurze Pause" : "راحة سريعة")}
+          onClick={() => onStartRest(defaultRestTime, lang === "de" ? "Erholungspause" : "استراحة سريعة")}
         >
           {t.quickTimerStartBtn} ({defaultRestTime}s)
         </button>
@@ -110,7 +92,7 @@ export default function HomeView({
           <div>
             <div className="eyebrow">{t.todayBannerEyebrow}</div>
             <h3>
-              {activeDay.emoji} {getDayTitle(activeDay.id, activeDay.title)}
+              {activeDay.emoji} {activeDay.title}
             </h3>
             <p>
               {completedCount} {t.todayCompletedExercises} {totalCount} {t.todayExercisesDone} ({progressPct}%)
@@ -118,7 +100,7 @@ export default function HomeView({
           </div>
           <button
             className="btn btn-primary btn-sm"
-            onClick={() => onOpenWorkout(activeDay.id)}
+            onClick={() => onOpenWorkout(activeDay.id || activeDayId)}
           >
             {t.openWorkoutBtn}
           </button>
@@ -128,7 +110,7 @@ export default function HomeView({
       {/* Days Grid Section */}
       <div className="section-head">
         <div>
-          <h3>{t.workoutDaysHead} ({order.length} {lang === "de" ? "Tage" : "أيام"})</h3>
+          <h3>{t.workoutDaysHead} ({order.length} {order.length === 1 ? t.daySingular : t.daysPlural})</h3>
           <p>{t.workoutDaysSub}</p>
         </div>
         <button
@@ -141,8 +123,9 @@ export default function HomeView({
 
       <div className="days-grid">
         {order.map((dayId, idx) => {
-          const d = plan[dayId];
-          if (!d) return null;
+          const rawDay = plan[dayId];
+          if (!rawDay) return null;
+          const d = getLocalizedDay({ ...rawDay, id: dayId }, lang);
           const isToday = dayId === activeTodayId;
           const exCount = d.exercises?.length || 0;
 
@@ -158,8 +141,8 @@ export default function HomeView({
                 </span>
                 <span className="day-emoji">{d.emoji}</span>
               </div>
-              <h4>{getDayTitle(dayId, d.title)}</h4>
-              <p>{getDayDesc(dayId, d.desc) || `${exCount} ${t.exercisesCount}`}</p>
+              <h4>{d.title}</h4>
+              <p>{d.desc || `${exCount} ${t.exercisesCount}`}</p>
               <div className="day-meta">
                 <span>{exCount} {t.exercisesCount}</span>
                 <span style={{ color: d.accent || "var(--blue)", fontWeight: 800 }}>

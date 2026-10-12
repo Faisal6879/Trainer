@@ -10,6 +10,9 @@ export const TRANSLATIONS = {
     resetTodayBtn: "إعادة اليوم",
     switchLanguage: "Deutsch 🇩🇪",
 
+    // Language
+    languageTitle: "لغة التطبيق",
+
     // Tabs
     tabHome: "الرئيسية",
     tabWorkout: "التمرين",
@@ -65,6 +68,7 @@ export const TRANSLATIONS = {
     moveToDayBtn: "🔄 نقل ليوم آخر",
     editBtn: "✏️ تعديل",
     deleteBtn: "🗑️ حذف",
+    deleteExerciseConfirm: "هل تريد بالتأكيد حذف هذا التمرين؟",
 
     // Floating Timer
     timerHeader: "مؤقت الراحة",
@@ -107,7 +111,7 @@ export const TRANSLATIONS = {
     addExerciseModalTitle: "إضافة تمرين جديد",
     editExerciseModalTitle: "تعديل بيانات التمرين",
     exerciseNameLabel: "اسم التمرين *",
-    exerciseNamePlaceholder: "مثال: Dumbbell Shoulder Press أو ضغط صدر",
+    exerciseNamePlaceholder: "مثال: ضغط صدر بالدمبل أو رفرفة جانبي",
     targetMuscleLabel: "العضلة المستهدفة",
     targetMusclePlaceholder: "مثال: أكتاف • ترايسبس",
     setsCountLabel: "عدد الجولات",
@@ -135,7 +139,7 @@ export const TRANSLATIONS = {
     accentColorLabel: "لون التمييز",
     dayDescLabel: "الوصف أو التركيز العضلي",
     dayDescPlaceholder: "مثال: التركيز على الزوايا العلوية والسفلية للصدر مع عزل البايسبس.",
-    saveDayBtn: "إضافة اليوم للجدول",
+    saveDayBtn: "حفظ اليوم التدريبي",
 
     // Settings Modal
     settingsModalTitle: "⚙️ إعدادات التطبيق والمزامنة",
@@ -156,6 +160,8 @@ export const TRANSLATIONS = {
     statusDisabled: "معطل",
     resetTodaySectionBtn: "إعادة جلسة اليوم الحالية",
     restoreDefaultPlanSectionBtn: "استعادة الخطة الافتراضية",
+    resetTodayConfirm: "هل تريد بالتأكيد إعادة تصفير جلسة اليوم والبدء من جديد؟",
+    resetPlanConfirm: "تحذير: هل أنت متأكد من استعادة الخطة الافتراضية؟ سيتم مسح أي تعديلات قمت بها على الأيام والتمارين.",
     rulesModalTitle: "قواعد حماية Cloud Firestore (Rules)",
     rulesModalInstructions: "انسخ الكود التالي وضعه في Firebase Console ➔ Firestore Database ➔ علامة تبويب Rules ثم اضغط Publish:",
     copyRulesBtn: "📋 نسخ القواعد",
@@ -198,17 +204,12 @@ export const TRANSLATIONS = {
     authPasswordTooShort: "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
     authFillRequired: "يرجى ملء جميع الحقول المطلوبة",
 
-    // 2FA Email
-    twoFactorTitle: "المصادقة الثنائية (2FA)",
-    twoFactorSubtitle: "تم إرسال رمز أمان مكون من 6 أرقام إلى بريدك الإلكتروني:",
-    twoFactorCodeLabel: "رمز الأمان (6 أرقام)",
-    twoFactorPlaceholder: "123456",
-    twoFactorVerifyBtn: "تأكيد الرمز وإتمام الدخول",
-    twoFactorResendBtn: "إعادة إرسال رمز جديد",
-    twoFactorResendWait: "إعادة الإرسال بعد",
-    twoFactorInvalidCode: "رمز التحقق غير صحيح أو منتهي الصلاحية. يرجى إعادة المحاولة.",
-    twoFactorCodeSent: "تم إرسال رمز أمان جديد إلى بريدك الإلكتروني بنجاح!",
-    twoFactorEmailHint: "تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها (Spam)."
+    // Alerts and messages
+    selectDayWarning: "الرجاء اختيار اليوم التدريبي",
+    enterExerciseNameWarning: "الرجاء كتابة اسم التمرين",
+    enterDayTitleWarning: "الرجاء كتابة عنوان اليوم التدريبي",
+    daySingular: "يوم",
+    daysPlural: "أيام"
   },
 
   de: {
@@ -221,6 +222,9 @@ export const TRANSLATIONS = {
     syncPermissionError: "Firestore-Regeln anpassen ⚠️",
     resetTodayBtn: "Tag zurücksetzen",
     switchLanguage: "العربية 🇸🇦",
+
+    // Language
+    languageTitle: "App-Sprache",
 
     // Tabs
     tabHome: "Start",
@@ -277,6 +281,7 @@ export const TRANSLATIONS = {
     moveToDayBtn: "🔄 An anderen Tag verschieben",
     editBtn: "✏️ Bearbeiten",
     deleteBtn: "🗑️ Löschen",
+    deleteExerciseConfirm: "Möchtest du diese Übung wirklich aus diesem Tag entfernen?",
 
     // Floating Timer
     timerHeader: "Pausentimer",
@@ -319,7 +324,7 @@ export const TRANSLATIONS = {
     addExerciseModalTitle: "Neue Übung hinzufügen",
     editExerciseModalTitle: "Übungsdaten bearbeiten",
     exerciseNameLabel: "Übungsname *",
-    exerciseNamePlaceholder: "z.B. Dumbbell Shoulder Press oder Bankdrücken",
+    exerciseNamePlaceholder: "z.B. Kurzhantel-Schulterdrücken oder Bankdrücken",
     targetMuscleLabel: "Zielmuskel",
     targetMusclePlaceholder: "z.B. Schultern • Trizeps",
     setsCountLabel: "Anzahl Sätze",
@@ -347,7 +352,7 @@ export const TRANSLATIONS = {
     accentColorLabel: "Akzentfarbe",
     dayDescLabel: "Beschreibung / Muskel-Fokus",
     dayDescPlaceholder: "z.B. Fokus auf obere und mittlere Brust mit isoliertem Bizepstraining.",
-    saveDayBtn: "Tag zum Plan hinzufügen",
+    saveDayBtn: "Tag speichern",
 
     // Settings Modal
     settingsModalTitle: "⚙️ Einstellungen & Synchronisation",
@@ -368,6 +373,8 @@ export const TRANSLATIONS = {
     statusDisabled: "Deaktiviert",
     resetTodaySectionBtn: "Heutige Einheit zurücksetzen",
     restoreDefaultPlanSectionBtn: "Standard-Trainingsplan wiederherstellen",
+    resetTodayConfirm: "Möchtest du das heutige Training wirklich zurücksetzen und von vorne beginnen?",
+    resetPlanConfirm: "Achtung: Möchtest du wirklich den Standard-Trainingsplan wiederherstellen? Alle individuellen Anpassungen an Tagen und Übungen werden zurückgesetzt.",
     rulesModalTitle: "Cloud Firestore Sicherheitsregeln (Rules)",
     rulesModalInstructions: "Kopiere den folgenden Code und füge ihn in der Firebase Console ➔ Firestore Database ➔ Tab 'Rules' ein und klicke auf 'Publish':",
     copyRulesBtn: "📋 Regeln kopieren",
@@ -410,148 +417,388 @@ export const TRANSLATIONS = {
     authPasswordTooShort: "Das Passwort muss mindestens 6 Zeichen lang sein.",
     authFillRequired: "Bitte fülle alle Pflichtfelder aus.",
 
-    // 2FA Email
-    twoFactorTitle: "Zwei-Faktor-Authentifizierung (2FA)",
-    twoFactorSubtitle: "Wir haben einen 6-stelligen Sicherheitscode an deine E-Mail gesendet:",
-    twoFactorCodeLabel: "Sicherheitscode (6 Ziffern)",
-    twoFactorPlaceholder: "123456",
-    twoFactorVerifyBtn: "Code bestätigen & Anmelden",
-    twoFactorResendBtn: "Neuen Code anfordern",
-    twoFactorResendWait: "Erneut senden in",
-    twoFactorInvalidCode: "Ungültiger oder abgelaufener Code. Bitte überprüfe deine Eingabe.",
-    twoFactorCodeSent: "Ein neuer Sicherheitscode wurde an deine E-Mail gesendet!",
-    twoFactorEmailHint: "Bitte überprüfe deinen Posteingang und eventuell den Spam-Ordner."
+    // Alerts and messages
+    selectDayWarning: "Bitte wähle einen Trainingstag aus",
+    enterExerciseNameWarning: "Bitte gib einen Übungsnamen ein",
+    enterDayTitleWarning: "Bitte gib einen Namen für den Trainingstag ein",
+    daySingular: "Tag",
+    daysPlural: "Tage"
   }
 };
 
-// German translations for default plan entities
+// Arabic translations for the 4 core default days
+export const ARABIC_PLAN_DATA = {
+  legs: {
+    title: "الرجلين + الحركة والمرونة",
+    short: "الرجلين",
+    desc: "تركيز شامل على المؤخرة، السمانة، والمقربات مع إحماء واستشفاء حركي."
+  },
+  back: {
+    title: "الظهر وعضلات السحب",
+    short: "الظهر",
+    desc: "سحب أفقي + منتصف وأعلى الظهر + عضلات الكتف الخلفي والترابيس."
+  },
+  core: {
+    title: "الصدر + البطن والكور",
+    short: "صدر + بطن",
+    desc: "تمارين الصدر الأساسية والمائلة أولاً، متبوعة بتمارين البطن واستقرار الكور."
+  },
+  arms: {
+    title: "الأذرع + الأكتاف والقبضة",
+    short: "الأذرع",
+    desc: "بايسبس + ترايسبس + ساعد وقوة القبضة مع تمارين متوازنة للأكتاف."
+  }
+};
+
+// German translations for the 4 core default days
 export const GERMAN_PLAN_DATA = {
   legs: {
     title: "Beine & Beweglichkeit",
     short: "Beine",
-    desc: "Fokus auf Gesäß, Waden und Adduktoren."
+    desc: "Fokus auf Gesäß, Waden und Adduktoren mit gezieltem Warm-up & Cool-down."
   },
   back: {
-    title: "Rücken",
+    title: "Rücken & Zugmuskulatur",
     short: "Rücken",
-    desc: "Horizontales Rudern + oberer Rücken + hintere Schultern."
+    desc: "Horizontales Rudern + oberer Rücken + hintere Schultern & Nacken."
   },
   core: {
-    title: "Brust + Bauch + Core",
+    title: "Brust + Bauch & Core",
     short: "Brust + Bauch",
-    desc: "Brust-Grundübungen gefolgt von Bauch- & Core-Training."
+    desc: "Schwere Brust-Grundübungen gefolgt von gezieltem Bauch- & Core-Training."
   },
   arms: {
-    title: "Arme & Schultern",
+    title: "Arme & Schultern & Griffkraft",
     short: "Arme",
-    desc: "Bizeps + Trizeps + Unterarme mit ausgewogenem Schultertraining."
+    desc: "Bizeps + Trizeps + Unterarme & Griffkraft mit ausgewogenem Schultertraining."
   }
 };
 
-export const GERMAN_EXERCISE_DATA = {
+// Arabic translations for all 21 default exercises
+export const ARABIC_EXERCISE_DATA = {
   "adductor-dynamic": {
-    name: "Adductor Stretch Dynamic (Dynamische Adduktorendehnung)",
-    muscle: "Adduktoren • Aufwärmen",
-    tip: "Ruhige Bewegung ohne starkes Nachfedern. Ziel ist die Hüftöffnung vor dem Training."
+    name: "إطالة المقربات الحركية (Adductor Stretch Dynamic)",
+    muscle: "عضلات الفخذ الضامة (المقربات) • إحماء الورك",
+    reps: "8–10 / جهة",
+    tip: "حركة انسيابية هادئة بدون ارتداد عنيف. الهدف فتح مفصل الورك وتدفئة الحوض قبل التمرين."
   },
   "dumbbell-glute-bridge": {
-    name: "Dumbbell Glute Bridge (Kurzhantel Beckenheben)",
-    muscle: "Gesäß • Beinbeuger",
-    tip: "Über die Fersen nach oben drücken, oben das Gesäß 1 Sekunde anspannen, kein Hohlkreuz bilden."
+    name: "رفع الحوض بالدمبل (Dumbbell Glute Bridge)",
+    muscle: "عضلة المؤخرة (Glutes) • الفخذ الخلفي",
+    reps: "10–15 تكرار",
+    tip: "ادفع بقوة من الكعبين للأعلى، واعتصر المؤخرة في القمة لمدة ثانية كاملة، وتجنب تقويس أسفل الظهر بشكل مفرط."
   },
   "dumbbell-calf-raise": {
-    name: "Dumbbell Calf Raise (Stehendes Wadenheben)",
-    muscle: "Waden",
-    tip: "Langsam absenken und über den vollen Bewegungsradius anheben. Am tiefsten Punkt nicht federn."
+    name: "رفع السمانة واقفاً بالدمبل (Dumbbell Calf Raise)",
+    muscle: "عضلة السمانة السطحية (Gastrocnemius)",
+    reps: "12–20 تكرار",
+    tip: "انزل ببطء وتحكم تام حتى التمدد الكامل، ثم ارفع لأعلى نقطة ممكنة واثبت لحظة. تجنب النط أو الارتداد."
   },
   "dumbbell-seated-calf-raise": {
-    name: "Dumbbell Seated Calf Raise (Sitzendes Wadenheben)",
-    muscle: "Schollenmuskel (Soleus) • Waden",
-    tip: "Kurzhanteln auf den Oberschenkeln stabilisieren und nur das Sprunggelenk bewegen."
+    name: "رفع السمانة جالساً بالدمبل (Dumbbell Seated Calf Raise)",
+    muscle: "عضلة السمانة العميقة (Soleus)",
+    reps: "15–20 تكرار",
+    tip: "ثبت الدمبل فوق الفخذين واستند بأطراف أصابعك، ركز على المدى الحركي الكامل لمفصل الكاحل فقط."
   },
   "adductor-static": {
-    name: "Adductor Stretch Static (Statische Adduktorendehnung)",
-    muscle: "Adduktoren • Abwärmen",
-    tip: "Angenehme Dehnung nach dem Training, ohne stechenden Schmerz oder übertriebenen Druck."
+    name: "إطالة المقربات الثابتة (Adductor Stretch Static)",
+    muscle: "عضلات الفخذ الضامة • إطالة واستشفاء",
+    reps: "30–45 ثانية",
+    tip: "تمدد مريح وثابت بعد نهاية التمرين لمساعدة العضلات على الاسترخاء، تنفس بعمق وتجنب الألم الحاد."
   },
   "dumbbell-row-unilateral": {
-    name: "Dumbbell Row Unilateral (Einarmiges Kurzhantelrudern)",
-    muscle: "Latissimus • Mittlerer Rücken • Bizeps",
-    tip: "Rumpf stabilisieren, Ellbogen zur Hüfte ziehen, Körper nicht mit der Hantel verdrehen."
+    name: "سحب دمبل فردي بذراع واحدة (Dumbbell Row Unilateral)",
+    muscle: "عضلات الظهر العريضة (Lats) • منتصف الظهر • البايسبس",
+    reps: "8–12 / جهة",
+    tip: "ثبت الجذع وميل الظهر بزاوية ثابتة، اسحب الكوع للخلف بمحاذاة الورك ولا تقم بتدوير جذعك مع الوزن."
   },
   "dumbbell-rear-delt-fly": {
-    name: "Dumbbell Rear Delt Fly (Vorgebeugtes Seitheben)",
-    muscle: "Hintere Schulter • Oberer Rücken",
-    tip: "Mittleres bis leichtes Gewicht verwenden, Arme seitlich anheben ohne Schwung."
+    name: "رفرفة خلفي بالدمبل منحنياً (Dumbbell Rear Delt Fly)",
+    muscle: "الكتف الخلفي • أعلى الظهر والترابيس",
+    reps: "12–15 تكرار",
+    tip: "استخدم وزناً خفيفاً إلى متوسط، افتح الذراعين جانباً بتحكم واعتصر الجزء الخلفي من الكتف بدون أرجحة الجسم."
   },
   "dumbbell-shrug": {
-    name: "Dumbbell Shrug (Nackenziehen mit Kurzhanteln)",
-    muscle: "Trapezius (Nacken)",
-    tip: "Schultern direkt nach oben ziehen, kurz halten, dann langsam absenken. Keine Kreisbewegungen machen."
+    name: "سحب الأكتاف والترابيس بالدمبل (Dumbbell Shrug)",
+    muscle: "عضلة الترابيس (Traps) • الرقبة وأعلى الظهر",
+    reps: "10–15 تكرار",
+    tip: "ارفع الكتفين مباشرة للأعلى باتجاه الأذنين، اثبت لثانية في القمة، ثم انزل ببطء. لا تقم بتدوير الكتفين بحركة دائرية."
   },
   "barbell-bench-press": {
-    name: "Barbell Bench Press (Langhantel-Bankdrücken)",
-    muscle: "Brust • Trizeps • Vordere Schulter",
-    tip: "Füße und Schultern fest auf der Bank platzieren, Stange kontrolliert zur Brust absenken und ohne Schwung drücken."
+    name: "ضغط الصدر المستوي بالبار (Barbell Bench Press)",
+    muscle: "عضلة الصدر • الترايسبس • الكتف الأمامي",
+    reps: "6–10 تكرارات",
+    tip: "ثبت القدمين جيداً على الأرض والكتفين على المقعد، انزل البار بتحكم حتى منتصف الصدر وادفعه بقوة للأعلى."
   },
   "dumbbell-incline-bench-press": {
-    name: "Dumbbell Incline Bench Press (Schrägbankdrücken)",
-    muscle: "Obere Brust • Trizeps • Vordere Schulter",
-    tip: "Bank moderat neigen, Hanteln kontrolliert absenken und Schulterblätter hinten-unten fixieren."
+    name: "ضغط الصدر المائل بالدمبل (Dumbbell Incline Bench Press)",
+    muscle: "الصدر العلوي • الترايسبس • الكتف الأمامي",
+    reps: "8–12 تكرار",
+    tip: "اضبط المقعد بميل معتدل (30–45 درجة)، انزل الدمبلز بتحكم واحتفظ بلوحي الكتف ثابتين للخلف وللأسفل."
   },
   "push-up": {
-    name: "Push Up (Liegestütze)",
-    muscle: "Brust • Trizeps • Vordere Schulter",
-    tip: "Körper in einer geraden Linie halten, Brust zwischen den Händen absenken und kontrolliert hochdrücken."
+    name: "تمرين الضغط الكلاسيكي (Push Up)",
+    muscle: "عضلة الصدر • الترايسبس • عضلات الكور",
+    reps: "8–15 تكرار",
+    tip: "حافظ على استقامة الجسم كخط واحد، انزل الصدر حتى يقترب من الأرض وادفع للأعلى بدون تقويس الظهر أو هبوط الحوض."
   },
   "crunches": {
-    name: "Crunches (Bauchpressen)",
-    muscle: "Gerader Bauchmuskel",
-    tip: "Nur die Schulterblätter vom Boden abheben, nicht mit den Händen am Nacken reißen."
+    name: "طحن البطن (Crunches)",
+    muscle: "عضلات البطن المستقيمة (Rectus Abdominis)",
+    reps: "15–20 تكرار",
+    tip: "ارفع لوحي الكتف عن الأرض فقط مع شد البطن بقوة، لا تسحب رقبتك بيديك للأمام بل دع عضلات بطنك تقوم بالرفع."
   },
   "dumbbell-russian-twist": {
-    name: "Dumbbell Russian Twist",
-    muscle: "Schräge Bauchmuskeln • Core",
-    tip: "Kontrollierte Rumpfdrehung. Bei Belastung im unteren Rücken die Füße auf den Boden aufsetzen."
+    name: "تويست روسي بالدمبل (Dumbbell Russian Twist)",
+    muscle: "عضلات البطن الجانبية (Obliques) • الكور",
+    reps: "10–16 / جهة",
+    tip: "دوران محكوم من الجذع يميناً ويساراً مع تثبيت الحوض، وإذا شعرت بضغط على أسفل الظهر ثبت قدميك على الأرض."
   },
   "long-lever-plank": {
-    name: "Long Lever Plank (Langer Unterarmstütz)",
-    muscle: "Core & Rumpfstabilität",
-    tip: "Bauch und Gesäß fest anspannen, Körper bildet eine Linie. Bei Bedarf Hände näher positionieren."
+    name: "بلانك الذراعين الطويل (Long Lever Plank)",
+    muscle: "عضلات الكور العميقة • ثبات الجذع",
+    reps: "20–45 ثانية",
+    tip: "مد الكوعين للأمام قليلاً لزيادة المقاومة، شد عضلات البطن والمؤخرة بقوة وحافظ على استقامة جسدك."
   },
   "dumbbell-seated-overhead-press": {
-    name: "Dumbbell Seated Overhead Press (Sitzendes Schulterdrücken)",
-    muscle: "Schultern • Trizeps",
-    tip: "Rücken fest an die Lehne drücken und Hohlkreuz im unteren Rücken vermeiden."
+    name: "ضغط الكتف جالساً بالدمبل (Dumbbell Seated Overhead Press)",
+    muscle: "الكتف الأمامي والجانبي • الترايسبس",
+    reps: "8–12 تكرار",
+    tip: "ثبت الظهر جيداً على المقعد، ارفع الدمبلز للأعلى بتحكم بدون قفل المرفقين بعنف، ولا تبالغ في تقويس أسفل الظهر."
   },
   "dumbbell-lateral-raise": {
-    name: "Dumbbell Lateral Raise (Seitheben)",
-    muscle: "Seitliche Schulter",
-    tip: "Bis etwa auf Schulterhöhe anheben, Ellbogen leicht gebeugt, kein Schwungholen aus den Beinen."
+    name: "رفرفة كتف جانبي بالدمبل (Dumbbell Lateral Raise)",
+    muscle: "عضلة الكتف الجانبية (Lateral Delt)",
+    reps: "12–15 تكرار",
+    tip: "ارفع الذراعين جانباً حتى مستوى الكتف فقط مع انحناء خفيف جداً في الكوع، تجنب التأرجح بالظهر أو دفع الوزن بالرجلين."
   },
   "dumbbell-hammer-curl": {
-    name: "Dumbbell Hammer Curl (Hammercurls)",
-    muscle: "Bizeps • Brachialis",
-    tip: "Ellbogen eng am Körper halten, neutrale Handgelenke. Keinen Schwung aus der Hüfte nutzen."
+    name: "تبادل هامر بالدمبل (Dumbbell Hammer Curl)",
+    muscle: "البايسبس • العضلة العضدية الكعبرية (Brachialis)",
+    reps: "8–12 تكرار",
+    tip: "حافظ على قبضة محايدة (الكفان يواجهان بعضهما)، ثبت المرفقين بجانب الخصر وتحكم في الهبوط بدون أرجحة."
   },
   "ez-bar-curl": {
-    name: "EZ Bar Curl (SZ-Stangen Curls)",
-    muscle: "Bizeps",
-    tip: "Ellbogen fixieren und das Gewicht nicht hochreißen. 2–3 Sekunden langsame Abwärtsbewegung."
+    name: "تبادل بايسبس بالبار المتعرج (EZ Bar Curl)",
+    muscle: "عضلة البايسبس ذات الرأسين (Biceps)",
+    reps: "8–12 تكرار",
+    tip: "ثبت الكوعين تماماً، ارفع البار باعتصار البايسبس وانزل ببطء خلال ثانيتين إلى ثلاث ثوانٍ لتحفيز التضخيم العضلي."
   },
   "dumbbell-skullcrusher": {
-    name: "Dumbbell Skullcrusher (Trizepsdrücken liegend)",
-    muscle: "Trizeps",
-    tip: "Oberarme stabil senkrecht halten und die Bewegung rein aus dem Ellbogengelenk ausführen."
+    name: "تكسير الجمجمة للترايسبس بالدمبل (Dumbbell Skullcrusher)",
+    muscle: "عضلة الترايسبس ذات الرؤوس الثلاثة",
+    reps: "10–12 تكرار",
+    tip: "ثبت الجزء العلوي من الذراعين عمودياً، واثنِ المرفقين فقط نحو جانبي الرأس ثم افرد للأعلى بتحكم كامل."
   },
   "dumbbell-wrist-extension": {
-    name: "Dumbbell Wrist Extension (Unterarm-Streckung)",
-    muscle: "Unterarme",
-    tip: "Angenehmer Bewegungsradius im Handgelenk, leichtes Gewicht und volle Kontrolle."
+    name: "بسط الرسغ والساعد بالدمبل (Dumbbell Wrist Extension)",
+    muscle: "عضلات باسطات الساعد (Forearms)",
+    reps: "15–20 تكرار",
+    tip: "اسند الساعدين على الفخذين أو حافة المقعد، حرك مفصل الرسغ فقط لأعلى ولأسفل بوزن خفيف وتحكم سلس."
   },
   "hand-gripper": {
-    name: "Hand Grip Strengthener (Handtrainer & Griffkraft)",
-    muscle: "Unterarm-Beugemuskeln • Griffkraft • Fingerbeuger",
-    tip: "Drücke den Handtrainer vollständig zusammen, halte die Spannung für 1 Sekunde und öffne die Hand langsam und kontrolliert. Den Widerstand stufenweise am Rädchen anpassen."
+    name: "مقبض تقوية اليد وقبضة الساعد (Hand Grip Strengthener)",
+    muscle: "عضلات الساعد القابضة • قوة قبضة اليد • عضلات الأصابع",
+    reps: "12–20 تكرار",
+    tip: "اضغط المقبض حتى التلامس التام واثبت لثانية واحدة، ثم افتح يدك ببطء وبتحكم كامل. اضبط المقاومة من العجلة حسب مستواك."
   }
 };
+
+// German translations for all 21 default exercises
+export const GERMAN_EXERCISE_DATA = {
+  "adductor-dynamic": {
+    name: "Dynamische Adduktorendehnung (Adductor Stretch Dynamic)",
+    muscle: "Adduktoren (Innenschenkel) • Hüft-Aufwärmen",
+    reps: "8–10 / Seite",
+    tip: "Ruhige, kontrollierte Bewegung ohne starkes Nachfedern. Ziel ist die sanfte Hüftöffnung vor dem Training."
+  },
+  "dumbbell-glute-bridge": {
+    name: "Kurzhantel Beckenheben (Dumbbell Glute Bridge)",
+    muscle: "Gesäßmuskel (Gluteus) • Beinbeuger",
+    reps: "10–15 Wdh.",
+    tip: "Über die Fersen nach oben drücken, oben das Gesäß für 1 Sekunde fest anspannen, kein Hohlkreuz bilden."
+  },
+  "dumbbell-calf-raise": {
+    name: "Stehendes Wadenheben mit Kurzhanteln (Dumbbell Calf Raise)",
+    muscle: "Wadenmuskel (Gastrocnemius)",
+    reps: "12–20 Wdh.",
+    tip: "Langsam absenken für volle Dehnung, explosiv über die Fußballen anheben und kurz halten. Unten nicht federn."
+  },
+  "dumbbell-seated-calf-raise": {
+    name: "Sitzendes Wadenheben mit Kurzhanteln (Dumbbell Seated Calf Raise)",
+    muscle: "Schollenmuskel (Soleus) • Tiefere Wade",
+    reps: "15–20 Wdh.",
+    tip: "Kurzhanteln stabil auf den Oberschenkeln platzieren und die Bewegung rein über das Sprunggelenk steuern."
+  },
+  "adductor-static": {
+    name: "Statische Adduktorendehnung (Adductor Stretch Static)",
+    muscle: "Adduktoren • Abwärmen & Regeneration",
+    reps: "30–45 Sek.",
+    tip: "Angenehme, ruhige Dehnung nach dem Training zur Muskelentspannung. Tief atmen, kein stechender Schmerz."
+  },
+  "dumbbell-row-unilateral": {
+    name: "Einarmiges Kurzhantelrudern (Dumbbell Row Unilateral)",
+    muscle: "Breiter Rückenmuskel (Latissimus) • Oberer Rücken • Bizeps",
+    reps: "8–12 / Seite",
+    tip: "Rumpf stabil halten, Ellbogen eng entlang der Hüfte nach hinten ziehen, Oberkörper nicht zur Seite verdrehen."
+  },
+  "dumbbell-rear-delt-fly": {
+    name: "Vorgebeugtes Seitheben für hintere Schulter (Dumbbell Rear Delt Fly)",
+    muscle: "Hintere Schulter (Deltamuskel) • Oberer Rücken",
+    reps: "12–15 Wdh.",
+    tip: "Leichtes bis moderates Gewicht wählen, Arme kontrolliert zur Seite anheben und hinten kurz zusammenziehen."
+  },
+  "dumbbell-shrug": {
+    name: "Kurzhantel Nackenziehen (Dumbbell Shrug)",
+    muscle: "Kapuzenmuskel (Trapezius) • Nacken",
+    reps: "10–15 Wdh.",
+    tip: "Schultern geradlinig zu den Ohren nach oben ziehen, oben halten, dann langsam absenken. Keine Kreisbewegungen machen."
+  },
+  "barbell-bench-press": {
+    name: "Langhantel-Bankdrücken (Barbell Bench Press)",
+    muscle: "Brustmuskel • Trizeps • Vordere Schulter",
+    reps: "6–10 Wdh.",
+    tip: "Füße fest auf den Boden, Schulterblätter fixieren. Hantelstange kontrolliert zur Brust absenken und kraftvoll drücken."
+  },
+  "dumbbell-incline-bench-press": {
+    name: "Kurzhantel-Schrägbankdrücken (Dumbbell Incline Bench Press)",
+    muscle: "Obere Brust • Trizeps • Vordere Schulter",
+    reps: "8–12 Wdh.",
+    tip: "Bank auf ca. 30–45 Grad stellen, Hanteln kontrolliert absenken und Brustkorb während des Satzes aufrecht halten."
+  },
+  "push-up": {
+    name: "Klassische Liegestütze (Push Up)",
+    muscle: "Brust • Trizeps • Vordere Schulter • Rumpf",
+    reps: "8–15 Wdh.",
+    tip: "Körper in gerader Plank-Linie halten, Brust kontrolliert zwischen den Händen absenken und voll herausdrücken."
+  },
+  "crunches": {
+    name: "Bauchpressen (Crunches)",
+    muscle: "Gerader Bauchmuskel (Rectus Abdominis)",
+    reps: "15–20 Wdh.",
+    tip: "Nur Schulterblätter vom Boden abheben, nicht mit den Händen am Nacken reißen, Bauchmuskeln maximal komprimieren."
+  },
+  "dumbbell-russian-twist": {
+    name: "Kurzhantel Russian Twist (Dumbbell Russian Twist)",
+    muscle: "Schräge Bauchmuskeln (Obliques) • Rumpfstabilität",
+    reps: "10–16 / Seite",
+    tip: "Oberkörper kontrolliert rotieren. Bei Zug im unteren Rücken die Fersen sicher auf dem Boden absetzen."
+  },
+  "long-lever-plank": {
+    name: "Langer Unterarmstütz (Long Lever Plank)",
+    muscle: "Tiefe Core-Muskulatur • Rumpfstabilität",
+    reps: "20–45 Sek.",
+    tip: "Ellbogen etwas weiter vorne positionieren, Bauch und Gesäß fest anspannen und Körper in einer Linie halten."
+  },
+  "dumbbell-seated-overhead-press": {
+    name: "Sitzendes Kurzhantel-Schulterdrücken (Dumbbell Seated Overhead Press)",
+    muscle: "Schultern (Vordere & Seitliche) • Trizeps",
+    reps: "8–12 Wdh.",
+    tip: "Rücken fest an die Lehne lehnen, Hanteln über Kopf drücken ohne die Ellbogen durchzuschlagen. Hohlkreuz vermeiden."
+  },
+  "dumbbell-lateral-raise": {
+    name: "Kurzhantel-Seitheben (Dumbbell Lateral Raise)",
+    muscle: "Seitliche Schulter (Lateral Deltoid)",
+    reps: "12–15 Wdh.",
+    tip: "Hanteln seitlich bis auf Schulterhöhe führen, Ellbogen minimal gebeugt, keinen Schwung aus Beinen oder Hüfte nehmen."
+  },
+  "dumbbell-hammer-curl": {
+    name: "Kurzhantel Hammercurls (Dumbbell Hammer Curl)",
+    muscle: "Bizeps • Oberarm-Speichenmuskel (Brachialis)",
+    reps: "8–12 Wdh.",
+    tip: "Neutraler Griff (Handflächen zueinander), Ellbogen nah am Körper fixiert lassen und Bewegung ohne Schwung ausführen."
+  },
+  "ez-bar-curl": {
+    name: "SZ-Stangen Bizepscurls (EZ Bar Curl)",
+    muscle: "Zweiköpfiger Oberarmmuskel (Bizeps)",
+    reps: "8–12 Wdh.",
+    tip: "Ellbogen fixieren, Hantel durch Bizepskraft hochführen und 2–3 Sekunden lang betont langsam absenken."
+  },
+  "dumbbell-skullcrusher": {
+    name: "Kurzhantel Trizepsdrücken liegend (Dumbbell Skullcrusher)",
+    muscle: "Dreiköpfiger Armstrecker (Trizeps)",
+    reps: "10–12 Wdh.",
+    tip: "Oberarme senkrecht stabil halten und nur das Ellbogengelenk beugen, Hanteln kontrolliert neben den Kopf führen."
+  },
+  "dumbbell-wrist-extension": {
+    name: "Kurzhantel Unterarm-Streckung (Dumbbell Wrist Extension)",
+    muscle: "Unterarm-Strecker (Extensoren)",
+    reps: "15–20 Wdh.",
+    tip: "Unterarme auf den Oberschenkeln auflegen, leichtes Gewicht wählen und Handgelenke kontrolliert heben und senken."
+  },
+  "hand-gripper": {
+    name: "Handtrainer & Griffkraft-Verstärker (Hand Grip Strengthener)",
+    muscle: "Unterarm-Beugemuskeln • Griffkraft • Fingerbeuger",
+    reps: "12–20 Wdh.",
+    tip: "Zangengriff komplett zusammendrücken, 1 Sekunde halten und kontrolliert öffnen. Widerstand am Drehknopf einstellen."
+  }
+};
+
+// Suggested quick exercises for AddExerciseModal
+export const SUGGESTED_EXERCISES = {
+  ar: [
+    { id: "hand-gripper", label: "مقبض تقوية اليد والساعد", group: "ساعد وقبضة", note: "تقوية قبضة اليد وعضلات الساعد" },
+    { id: "dumbbell-incline-bench-press", label: "ضغط صدر مائل بالدمبل", group: "صدر علوي", note: "صدر علوي + ترايسبس" },
+    { id: "barbell-bench-press", label: "ضغط صدر مستوي بالبار", group: "صدر", note: "صدر + ترايسبس + كتف أمامي" },
+    { id: "push-up", label: "تمرين الضغط الكلاسيكي", group: "صدر وبطن", note: "صدر + ترايسبس بوزن الجسم" },
+    { id: "dumbbell-lateral-raise", label: "رفرفة كتف جانبي", group: "أكتاف", note: "عضلة الكتف الجانبية" },
+    { id: "dumbbell-row-unilateral", label: "سحب دمبل فردي للظهر", group: "ظهر", note: "سحب للاتس ومنتصف الظهر" }
+  ],
+  de: [
+    { id: "hand-gripper", label: "Handtrainer & Griffkraft", group: "Unterarm & Griff", note: "Griffkraft & Unterarm-Beugemuskeln" },
+    { id: "dumbbell-incline-bench-press", label: "Kurzhantel-Schrägbankdrücken", group: "Obere Brust", note: "Obere Brust + Trizeps" },
+    { id: "barbell-bench-press", label: "Langhantel-Bankdrücken", group: "Brust", note: "Brust + Trizeps + Vordere Schulter" },
+    { id: "push-up", label: "Klassische Liegestütze", group: "Brust & Core", note: "Brust & Trizeps mit eigenem Körpergewicht" },
+    { id: "dumbbell-lateral-raise", label: "Kurzhantel-Seitheben", group: "Schultern", note: "Seitliche Schulter" },
+    { id: "dumbbell-row-unilateral", label: "Einarmiges Kurzhantelrudern", group: "Rücken", note: "Latissimus & oberer Rücken" }
+  ]
+};
+
+/**
+ * Returns the localized exercise object with translated name, muscle, reps, and tip.
+ */
+export function getLocalizedExercise(exercise, lang = "ar") {
+  if (!exercise) return {};
+  const isDe = lang === "de";
+  const map = isDe ? GERMAN_EXERCISE_DATA : ARABIC_EXERCISE_DATA;
+  const loc = map[exercise.id];
+
+  if (loc) {
+    return {
+      ...exercise,
+      name: loc.name,
+      muscle: loc.muscle,
+      tip: loc.tip !== undefined ? loc.tip : exercise.tip,
+      reps: loc.reps || exercise.reps
+    };
+  }
+
+  return {
+    ...exercise,
+    name: exercise.name || exercise.id,
+    muscle: exercise.muscle || "",
+    tip: exercise.tip || "",
+    reps: exercise.reps || "8–12"
+  };
+}
+
+/**
+ * Returns the localized day object with translated title, short name, and description.
+ */
+export function getLocalizedDay(day, lang = "ar") {
+  if (!day) return {};
+  const isDe = lang === "de";
+  const map = isDe ? GERMAN_PLAN_DATA : ARABIC_PLAN_DATA;
+  const loc = day.id ? map[day.id] : null;
+
+  if (loc) {
+    return {
+      ...day,
+      title: loc.title || day.title,
+      short: loc.short || day.short,
+      desc: loc.desc !== undefined ? loc.desc : day.desc
+    };
+  }
+
+  return day;
+}

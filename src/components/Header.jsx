@@ -30,9 +30,9 @@ export default function Header({
             className="btn btn-ghost btn-sm"
             onClick={onToggleLanguage}
             title={lang === "ar" ? "Auf Deutsch umschalten" : "التبديل إلى العربية"}
-            style={{ fontWeight: 800, padding: "5px 9px", fontSize: "11px" }}
+            style={{ fontWeight: 800, padding: "5px 10px", fontSize: "12px" }}
           >
-            {lang === "ar" ? "🇩🇪 DE" : "🇸🇦 AR"}
+            {lang === "ar" ? "🇩🇪 Deutsch" : "🇸🇦 العربية"}
           </button>
 
           {/* User Account / Login Button */}

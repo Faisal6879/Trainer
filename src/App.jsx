@@ -14,7 +14,7 @@ import LibraryView from "./views/LibraryView";
 import AuthView from "./views/AuthView";
 
 import { DEFAULT_PLAN, DEFAULT_ORDER } from "./data/defaultPlan";
-import { TRANSLATIONS, GERMAN_PLAN_DATA } from "./data/translations";
+import { TRANSLATIONS, getLocalizedDay } from "./data/translations";
 import {
   DEFAULT_UID,
   getLocalData,
@@ -52,8 +52,19 @@ export default function App() {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
 
+  const handleSelectLanguage = (newLang) => {
+    if (newLang !== "ar" && newLang !== "de") return;
+    setLang(newLang);
+    localStorage.setItem("trainer_language", newLang);
+    document.documentElement.lang = newLang;
+    document.documentElement.dir = newLang === "ar" ? "rtl" : "ltr";
+    // Persist language to Cloud Firestore without un-subscribing
+    saveUserDataToCloud(uid, { language: newLang });
+  };
+
   const toggleLanguage = () => {
-    setLang((prev) => (prev === "ar" ? "de" : "ar"));
+    const nextLang = lang === "ar" ? "de" : "ar";
+    handleSelectLanguage(nextLang);
   };
 
   const [_syncStatus, setSyncStatus] = useState("offline");
@@ -202,7 +213,12 @@ export default function App() {
           if (cloudData.order) setOrder(cloudData.order);
           if (cloudData.activeTodayId) setActiveTodayId(cloudData.activeTodayId);
           if (cloudData.weights) setWeights(cloudData.weights);
-          if (cloudData.language) setLang(cloudData.language);
+          if (cloudData.language && (cloudData.language === "ar" || cloudData.language === "de")) {
+            setLang(cloudData.language);
+            localStorage.setItem("trainer_language", cloudData.language);
+            document.documentElement.lang = cloudData.language;
+            document.documentElement.dir = cloudData.language === "ar" ? "rtl" : "ltr";
+          }
           if (cloudData.settings) {
             if (cloudData.settings.defaultRestTime) setDefaultRestTime(cloudData.settings.defaultRestTime);
             if (cloudData.settings.soundEnabled !== undefined) setSoundEnabled(cloudData.settings.soundEnabled);
@@ -217,12 +233,13 @@ export default function App() {
           }, 300);
         } else {
           // Document does not exist yet in Firestore: initial seed
+          const currentCachedLang = localStorage.getItem("trainer_language") || "de";
           const initialData = {
             plan: DEFAULT_PLAN,
             order: DEFAULT_ORDER,
             activeTodayId: "legs",
             weights: {},
-            language: lang,
+            language: currentCachedLang,
             settings: { defaultRestTime: 60, soundEnabled: true, vibrationEnabled: true }
           };
           saveUserDataToCloud(uid, initialData, setSyncStatus);
@@ -234,7 +251,7 @@ export default function App() {
     return () => {
       if (typeof unsubscribe === "function") unsubscribe();
     };
-  }, [uid, lang]);
+  }, [uid]);
 
   // Sync to Cloud Firestore helper
   const syncChanges = useCallback(
@@ -355,7 +372,8 @@ export default function App() {
 
     setPlan(updatedPlan);
     syncChanges(updatedPlan);
-    const targetTitle = lang === "de" && GERMAN_PLAN_DATA[targetDayId] ? GERMAN_PLAN_DATA[targetDayId].title : plan[targetDayId].title;
+    const targetDay = getLocalizedDay({ ...plan[targetDayId], id: targetDayId }, lang);
+    const targetTitle = targetDay.title || plan[targetDayId]?.title;
     alert(lang === "de" ? `Übung wurde erfolgreich nach ${targetTitle} verschoben!` : `تم نقل التمرين إلى ${targetTitle} بنجاح!`);
   };
 
@@ -529,8 +547,11 @@ export default function App() {
   };
 
   const currentDayInfo = plan[currentWorkoutId] || (order.length > 0 ? plan[order[0]] : null);
-  const currentDayHeaderTitle = currentDayInfo
-    ? `${currentDayInfo.emoji} ${lang === "de" && GERMAN_PLAN_DATA[currentWorkoutId] ? GERMAN_PLAN_DATA[currentWorkoutId].title : currentDayInfo.title}`
+  const localizedCurrentDay = currentDayInfo
+    ? getLocalizedDay({ ...currentDayInfo, id: currentWorkoutId }, lang)
+    : null;
+  const currentDayHeaderTitle = localizedCurrentDay
+    ? `${localizedCurrentDay.emoji} ${localizedCurrentDay.title}`
     : "";
 
   // 1. Initial auth state verification screen
@@ -735,9 +756,11 @@ export default function App() {
         onSave={handleSaveExercise}
         editData={addExerciseModal.editData}
         dayTitle={
-          lang === "de" && GERMAN_PLAN_DATA[addExerciseModal.dayId || currentWorkoutId]
-            ? GERMAN_PLAN_DATA[addExerciseModal.dayId || currentWorkoutId].title
-            : plan[addExerciseModal.dayId || currentWorkoutId]?.title || ""
+          (() => {
+            const dId = addExerciseModal.dayId || currentWorkoutId;
+            const d = plan[dId];
+            return d ? getLocalizedDay({ ...d, id: dId }, lang).title : "";
+          })()
         }
         lang={lang}
         t={t}
@@ -798,7 +821,7 @@ export default function App() {
         onResetToday={handleResetToday}
         onResetToDefaultPlan={handleResetToDefaultPlan}
         lang={lang}
-        onSelectLanguage={(newLang) => setLang(newLang)}
+        onSelectLanguage={handleSelectLanguage}
         currentUser={currentUser}
         isGuest={isGuest}
         onLogout={handleLogout}

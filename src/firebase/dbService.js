@@ -27,7 +27,9 @@ export const getLocalData = (uid) => {
 
 export const setLocalData = (uid, data) => {
   try {
-    localStorage.setItem(`${STORAGE_KEY_PREFIX}${uid}`, JSON.stringify(data));
+    const existing = getLocalData(uid) || {};
+    const merged = { ...existing, ...data };
+    localStorage.setItem(`${STORAGE_KEY_PREFIX}${uid}`, JSON.stringify(merged));
   } catch (e) {
     console.error("Error writing localStorage:", e);
   }
