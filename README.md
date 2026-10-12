@@ -11,9 +11,9 @@
 - **🏋️‍♂️ 4-Tage-Split-Trainingsplan:** Speziell strukturierte Einheiten für Beine (*Legs*), Brust (*Chest*), Rücken (*Back*) und Arme/Griffkraft (*Arms*).
 - **☁️ Automatische Echtzeit-Cloud-Synchronisation:** Nahtlose Speicherung von Gewichten, Sätzen, Notizen und individuellen Übungen in **Google Cloud Firestore**.
 - **📱 Offline-First-Architektur:** Lokaler Speicher-Cache (`localStorage`) sorgt dafür, dass Trainingsdaten auch ohne Internetverbindung nie verloren gehen.
-- **🛡️ 2-Faktor-Authentifizierung (2FA):** Echte kryptografische Sicherheit (`crypto.getRandomValues`) mit mehrstufigem Rate-Limiting und Brute-Force-Schutz.
+- **🔐 Direkte & sichere Authentifizierung:** Schneller, sicherer Login über Firebase Authentication ohne Reibungsverluste.
 - **⏱️ Schwebender Pausen-Timer:** Anpassbare Pausenzeiten (30s, 60s, 90s, 180s) mit akustischem Signalton und Vibrationsalarm bei Ablauf.
-- **🌐 Vollständige Zweisprachigkeit:** Wechsel zwischen **Deutsch** und **العربية** in Echtzeit mit nativer Unterstützung für Rechts-nach-Links-Schrift (RTL).
+- **🌐 100% Vollständige Zweisprachigkeit:** Nahtloser Wechsel zwischen **Deutsch** und **العربية** in Echtzeit mit nativer Unterstützung für Rechts-nach-Links-Schrift (RTL), vollständigen Übungsnamen, Muskelgruppen und Techniktipps.
 - **🎨 Modernes Dark-Mode-Design:** Handgefertigtes, schnelles Vanilla-CSS, optimiert für Touchscreens und Mobilgeräte.
 
 ---
